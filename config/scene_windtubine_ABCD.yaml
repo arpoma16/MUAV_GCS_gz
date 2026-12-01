@@ -1,0 +1,25 @@
+origin: [41.68743061543043, -8.847782270882476, 100]
+windTurbine_0:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-999.6,  -296.8, 0], rpy: [0, 0, 0]}}
+windTurbine_1:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1003.7,  -43.4, 0], rpy: [0, 0, 0]}}
+windTurbine_2:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1005.8,  155.4, 0], rpy: [0, 0, 0]}}
+windTurbine_3:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1005.2,  385.3, 0], rpy: [0, 0, 0]}}
+windTurbine_4:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1292.6, -300.9, 0], rpy: [0, 0, 0]}}
+windTurbine_5:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1289.9,  -52.9, 0], rpy: [0, 0, 0]}}
+windTurbine_6:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1289.2,  157.0, 0], rpy: [0, 0, 0]}}
+windTurbine_7:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1291.2,  384.4, 0], rpy: [0, 0, 0]}}
+windTurbine_8:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1587.5, -293.0, 0], rpy: [0, 0, 0]}}
+windTurbine_9:  {type: object, model: wind_turbine80m_static, pose: {xyz: [-1582.3,  -49.9, 0], rpy: [0, 0, 0]}}
+windTurbine_10: {type: object, model: wind_turbine80m_static, pose: {xyz: [-1581.4,  169.4, 0], rpy: [0, 0, 0]}}
+windTurbine_11: {type: object, model: wind_turbine80m_static, pose: {xyz: [-1579.4,  384.6, 0], rpy: [0, 0, 0]}}
+windTurbine_12: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2064.8, -290.5, 0], rpy: [0, 0, 0]}}
+windTurbine_13: {type: object, model: wind_turbine80m_static, pose: {xyz: [-1857.6, -294.3, 0], rpy: [0, 0, 0]}}
+windTurbine_14: {type: object, model: wind_turbine80m_static, pose: {xyz: [-1848.2,  -68.0, 0], rpy: [0, 0, 0]}}
+windTurbine_15: {type: object, model: wind_turbine80m_static, pose: {xyz: [-1852.3,  173.9, 0], rpy: [0, 0, 0]}}
+base_16: {type: object, model: uav_base, pose: {xyz: [  -9.8,   67.4, 0], rpy: [0, 0, 0]}}
+base_17: {type: object, model: uav_base, pose: {xyz: [  -3.8,   22.7, 0], rpy: [0, 0, 0]}}
+base_18: {type: object, model: uav_base, pose: {xyz: [   8.1,  -60.2, 0], rpy: [0, 0, 0]}}
+base_19: {type: object, model: uav_base, pose: {xyz: [   3.6,  -24.0, 0], rpy: [0, 0, 0]}}
+px4_3: {type: drone, ns: px4_3, id: 2, pose: {xyz: [-9.8,   67.4, 0], rpy: [0, 0, 0]}}
+px4_2: {type: drone, ns: px4_2, id: 1, pose: {xyz: [-3.8, 22.7, 0], rpy: [0, 0, 0]}}
+px4_4: {type: drone, ns: px4_4, id: 3, pose: {xyz: [3.6, -24.0, 0], rpy: [0, 0, 0]}}
+px4_1: {type: drone, ns: px4_1, id: 0, pose: {xyz: [8.1, -60.2, 0], rpy: [0, 0, 0]}}

@@ -45,12 +45,27 @@ class StartupSpawner(Node):
         # Spawn entities from config
         self.spawn_entities()
 
+    def model_exists(self, model_name):
+        """True if <model_name>/model.sdf exists in this package's models dir or in any
+        directory of GZ_SIM_RESOURCE_PATH (the same places model:// is resolved from)."""
+        search_dirs = [self.models_dir]
+        search_dirs += [d for d in os.environ.get('GZ_SIM_RESOURCE_PATH', '').split(os.pathsep) if d]
+        return any(
+            os.path.isfile(os.path.join(d, model_name, 'model.sdf'))
+            for d in search_dirs
+        )
+
     def spawn_entities(self):
-        """Spawn all entities defined in the configuration file"""
+        """Spawn all entities defined in the configuration file.
+
+        Scene entry format:
+            <name>: {type: object, model: <gazebo model name>, pose: {xyz: [...], rpy: [...]}}
+        Drones (type: drone) are spawned by the launch file, not here.
+        """
 
         for entity_name, entity_data in self.config_data.items():
-            # Skip 'origin' entry
-            if entity_name == 'origin':
+            # Skip non-dict entries (like 'origin', which is a list)
+            if not isinstance(entity_data, dict):
                 continue
 
             entity_type = entity_data.get('type')
@@ -59,19 +74,23 @@ class StartupSpawner(Node):
             if entity_type == 'drone':
                 continue
 
-            pose = entity_data.get('pose', {})
-
-            # Map entity types to model names
-            model_name = None
-            if entity_type == 'base':
-                model_name = 'uav_base'
-            elif entity_type == 'windTurbine':
-                model_name = 'wind_turbine80m_static'
-            elif entity_type == 'building_short':
-                model_name = 'building_short'
-            else:
-                self.get_logger().warn(f'Unknown entity type: {entity_type}')
+            if entity_type != 'object':
+                self.get_logger().warn(
+                    f"{entity_name}: unknown type '{entity_type}' (expected 'object' or 'drone'), skipping")
                 continue
+
+            model_name = entity_data.get('model')
+            if not model_name:
+                self.get_logger().error(f"{entity_name}: type 'object' requires a 'model' field, skipping")
+                continue
+
+            if not self.model_exists(model_name):
+                self.get_logger().error(
+                    f"{entity_name}: model '{model_name}' not found in {self.models_dir} "
+                    f"nor in GZ_SIM_RESOURCE_PATH, skipping")
+                continue
+
+            pose = entity_data.get('pose', {})
 
             # Get pose data
             xyz = pose.get('xyz', [0, 0, 0])
