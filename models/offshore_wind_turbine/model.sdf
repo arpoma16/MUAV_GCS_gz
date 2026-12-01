@@ -25,7 +25,7 @@
       <collision name="c1"><pose>0.00000 0.00000 5.75000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>6.000</radius><length>8.500</length></cylinder></geometry></collision>
       <collision name="c2"><pose>0.00000 0.00000 -19.50000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>9.500</radius><length>1.000</length></cylinder></geometry></collision>
       <collision name="c3"><pose>0.00000 0.00000 10.25000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>6.400</radius><length>0.500</length></cylinder></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/column_0.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/column.obj</uri></mesh></geometry></visual>
     </link>
     <link name="column_1">
       <pose>-51.96152 30.00000 0.00000 0.00000 -0.00000 0.00000</pose>
@@ -39,7 +39,7 @@
       <collision name="c1"><pose>0.00000 0.00000 5.75000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>6.000</radius><length>8.500</length></cylinder></geometry></collision>
       <collision name="c2"><pose>0.00000 0.00000 -19.50000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>9.500</radius><length>1.000</length></cylinder></geometry></collision>
       <collision name="c3"><pose>0.00000 0.00000 10.25000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>6.400</radius><length>0.500</length></cylinder></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/column_1.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/column.obj</uri></mesh></geometry></visual>
     </link>
     <link name="column_2">
       <pose>-51.96152 -30.00000 0.00000 0.00000 -0.00000 0.00000</pose>
@@ -53,7 +53,7 @@
       <collision name="c1"><pose>0.00000 0.00000 5.75000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>6.000</radius><length>8.500</length></cylinder></geometry></collision>
       <collision name="c2"><pose>0.00000 0.00000 -19.50000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>9.500</radius><length>1.000</length></cylinder></geometry></collision>
       <collision name="c3"><pose>0.00000 0.00000 10.25000 0.00000 -0.00000 0.00000</pose><geometry><cylinder><radius>6.400</radius><length>0.500</length></cylinder></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/column_2.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/column.obj</uri></mesh></geometry></visual>
     </link>
     <link name="equipment_1">
       <pose>-51.96152 30.00000 11.80000 0.00000 -0.00000 0.00000</pose>
@@ -65,7 +65,7 @@
       </inertial>
       <collision name="c0"><pose>-1.50000 0.00000 0.00000 0.00000 -0.00000 0.00000</pose><geometry><box><size>3.200 2.400 2.600</size></box></geometry></collision>
       <collision name="c1"><pose>1.80000 1.20000 0.00000 0.00000 -0.00000 0.00000</pose><geometry><box><size>3.200 2.400 2.600</size></box></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/equipment_1.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/equipment.obj</uri></mesh></geometry></visual>
     </link>
     <link name="equipment_2">
       <pose>-51.96152 -30.00000 11.80000 0.00000 -0.00000 0.00000</pose>
@@ -77,7 +77,7 @@
       </inertial>
       <collision name="c0"><pose>-1.50000 0.00000 0.00000 0.00000 -0.00000 0.00000</pose><geometry><box><size>3.200 2.400 2.600</size></box></geometry></collision>
       <collision name="c1"><pose>1.80000 1.20000 0.00000 0.00000 -0.00000 0.00000</pose><geometry><box><size>3.200 2.400 2.600</size></box></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/equipment_2.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/equipment.obj</uri></mesh></geometry></visual>
     </link>
     <link name="arm_0_1">
       <pose>0.00000 0.00000 0.00000 0.00000 -0.00000 0.00000</pose>
@@ -209,7 +209,7 @@
       <collision name="c29"><pose>0.00000 0.00000 73.93438 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.118 1.003 2.506</size></box></geometry></collision>
       <collision name="c30"><pose>0.00000 0.00000 76.44063 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.109 0.919 2.506</size></box></geometry></collision>
       <collision name="c31"><pose>0.00000 0.00000 78.94688 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.099 0.834 2.506</size></box></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/blade_A.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/blade.obj</uri></mesh></geometry></visual>
     </link>
     <link name="blade_B">
       <pose>7.04710 -1.55885 104.10123 2.09440 -0.05236 0.00000</pose>
@@ -251,7 +251,7 @@
       <collision name="c29"><pose>0.00000 0.00000 73.93438 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.118 1.003 2.506</size></box></geometry></collision>
       <collision name="c30"><pose>0.00000 0.00000 76.44063 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.109 0.919 2.506</size></box></geometry></collision>
       <collision name="c31"><pose>0.00000 0.00000 78.94688 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.099 0.834 2.506</size></box></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/blade_B.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/blade.obj</uri></mesh></geometry></visual>
     </link>
     <link name="blade_C">
       <pose>7.04710 1.55885 104.10123 -2.09440 -0.05236 0.00000</pose>
@@ -293,7 +293,7 @@
       <collision name="c29"><pose>0.00000 0.00000 73.93438 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.118 1.003 2.506</size></box></geometry></collision>
       <collision name="c30"><pose>0.00000 0.00000 76.44063 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.109 0.919 2.506</size></box></geometry></collision>
       <collision name="c31"><pose>0.00000 0.00000 78.94688 0.00000 -0.00000 0.00000</pose><geometry><box><size>0.099 0.834 2.506</size></box></geometry></collision>
-      <visual name="mesh"><geometry><mesh><uri>meshes/blade_C.obj</uri></mesh></geometry></visual>
+      <visual name="mesh"><geometry><mesh><uri>meshes/blade.obj</uri></mesh></geometry></visual>
     </link>
     <joint name="world_anchor" type="fixed">
       <parent>world</parent>
