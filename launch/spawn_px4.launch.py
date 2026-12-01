@@ -203,6 +203,9 @@ def launch_px4(context):
         'PX4_SYS_AUTOSTART': autostart_val,
         'PX4_GZ_MODEL_POSE': pose_str,
         'PX4_SIM_SPEED_FACTOR': '1',  # Changed to '1' (was '1.0')
+        # Without this the airframe falls back to a world named "default" and PX4 waits forever
+        # for it when the running world has another name (e.g. the_dock).
+        'PX4_GZ_WORLD': context.launch_configurations['world'],
     }
 
     if gz_model_name_val and gz_model_name_val != '':
