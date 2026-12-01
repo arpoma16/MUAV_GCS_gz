@@ -26,7 +26,6 @@
   <depend>muav_gcs_interfaces</depend>
   <depend>gz_sim_vendor</depend>
   <depend>gz_plugin_vendor</depend>
-  <depend>gz_ros2_control</depend>
 
   <export>
     <build_type>ament_cmake</build_type>
