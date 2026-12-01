@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="grass_floor_heightmap">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>400 400</size>
+          </plane>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <heightmap>
+            <use_terrain_paging>false</use_terrain_paging>
+            <texture>
+              <diffuse>model://grass_floor_textured/materials/grass.jpg</diffuse>
+              <normal>model://grass_floor_textured/materials/grass_normal.png</normal>
+              <size>10</size>
+            </texture>
+            <texture>
+              <diffuse>model://grass_floor_heightmap/materials/grass_dry.jpg</diffuse>
+              <normal>model://grass_floor_textured/materials/grass_normal.png</normal>
+              <size>23</size>
+            </texture>
+            <blend>
+              <min_height>0.0</min_height>
+              <fade_dist>0.01</fade_dist>
+            </blend>
+            <uri>model://grass_floor_heightmap/materials/heightmap_flat.png</uri>
+            <size>400 400 0.02</size>
+            <pos>0 0 -0.01</pos>
+          </heightmap>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

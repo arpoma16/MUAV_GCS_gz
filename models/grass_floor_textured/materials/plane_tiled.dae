@@ -9,10 +9,10 @@
       <mesh>
         <source id="plane-mesh-positions">
           <float_array id="plane-mesh-positions-array" count="12">
-            -50 -50 0
-             50 -50 0
-             50  50 0
-            -50  50 0
+            -200 -200 0
+             200 -200 0
+             200  200 0
+            -200  200 0
           </float_array>
           <technique_common>
             <accessor source="#plane-mesh-positions-array" count="4" stride="3">
@@ -40,9 +40,9 @@
         <source id="plane-mesh-map">
           <float_array id="plane-mesh-map-array" count="8">
             0 0
-            50 0
-            50 50
-            0 50
+            40 0
+            40 40
+            0 40
           </float_array>
           <technique_common>
             <accessor source="#plane-mesh-map-array" count="4" stride="2">
