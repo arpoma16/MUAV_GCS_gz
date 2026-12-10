@@ -109,10 +109,23 @@ def launch_setup(context, *args, **kwargs):
             }]
         )
 
+        # Intrinsics of the same sensor: aruco_detector needs them (solvePnP) and publishes
+        # nothing without them.
+        gz_info_topic = f'/world/{world}/model/{vehicle}_{ID}/link/camera_link/sensor/camera/camera_info'
+        camera_info_bridge = Node(
+            package='ros_gz_bridge',
+            executable='parameter_bridge',
+            name=f'camera_info_bridge_{ID}',
+            arguments=[f'{gz_info_topic}@sensor_msgs/msg/CameraInfo[gz.msgs.CameraInfo'],
+            remappings=[(gz_info_topic, f'/{ns}/camera/camera_info')],
+            output='screen',
+            parameters=[{'use_sim_time': True}]
+        )
+
         # Delay camera bridge to ensure PX4 and Gazebo are fully started
         camera_bridge_delayed = TimerAction(
             period=6.0,
-            actions=[camera_bridge]
+            actions=[camera_bridge, camera_info_bridge]
         )
         camera_actions.append(camera_bridge_delayed)
 
