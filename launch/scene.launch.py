@@ -39,6 +39,7 @@ def launch_setup(context, *args, **kwargs):
     autostart = LaunchConfiguration("autostart").perform(context)
     user_config = LaunchConfiguration("user_config").perform(context)
     world_template = LaunchConfiguration("world_template").perform(context)
+    terrain = LaunchConfiguration("terrain").perform(context).lower() == 'true'
     world_file = os.path.join(get_package_share_directory('muav_gcs_gz'), 'world', 'plazaAgua.sdf')
     
 
@@ -55,9 +56,13 @@ def launch_setup(context, *args, **kwargs):
         lon = config_data['origin'][1]
         alt = config_data['origin'][2]
         build_world_file_template = os.path.join(get_package_share_directory('muav_gcs_gz'), 'world', world_template)
-        world_file = build_world_file(build_world_file_template, lat, lon, alt)
+        ground_uri = 'model://ground_grass'
+        if terrain:
+            ground_uri = 'file://' + generate_terrain(user_config)
+        world_file = build_world_file(build_world_file_template, lat, lon, alt, ground_uri)
+    elif terrain:
+        raise RuntimeError(f'terrain:=true needs an `origin` in {user_config}')
 
-    
     # Build gz_args string for ros_gz_sim
     gz_log_levels = {"error": 1, "warn": 2, "msg": 3, "dbg": 4}
     gz_log_level = gz_log_levels.get(gz_log_arg, 4)
@@ -223,13 +228,33 @@ def calculate_magnetic_field_for_location(latitude, longitude, altitude=0):
         return "-4.11e-07 2.64e-05 -3.50e-05"
 
 
-def build_world_file(template_path, latitude, longitude, elevation):
+def generate_terrain(user_config):
+    """
+    Generate the terrain model of the scene, or reuse the cached one, and return its directory.
+    Raises if it fails: on a flat world the scene poses would be buried or floating.
+    """
+    script_path = os.path.join(
+        get_package_share_directory('muav_gcs_gz'), 'scripts', 'generate_terrain.py')
+    print('[INFO] Preparing terrain (the first time it downloads the map of the area)...', flush=True)
+    # The progress goes to stderr (the console); stdout is the directory of the model
+    result = subprocess.run(
+        ['python3', script_path, user_config], stdout=subprocess.PIPE, text=True)
+    if result.returncode != 0:
+        raise RuntimeError('Could not generate the terrain, see the error above')
+    return result.stdout.strip().splitlines()[-1]
+
+
+def build_world_file(template_path, latitude, longitude, elevation, ground_uri):
     """
     Builds a world file from a template, substituting in the given parameters.
     Automatically calculates and replaces magnetic field based on location.
     """
     with open(template_path, 'r') as file:
         sdf_content = file.read()
+
+    if '$(ground_uri)' not in sdf_content and not ground_uri.startswith('model://'):
+        print(f'[WARNING] {template_path} has its own ground: terrain:=true is ignored')
+    sdf_content = sdf_content.replace('$(ground_uri)', ground_uri)
 
     # Replace geographic coordinates
     sdf_content = sdf_content.replace('$(latitude)', str(latitude))
@@ -273,5 +298,8 @@ def generate_launch_description():
         DeclareLaunchArgument("world_template", default_value="template.sdf",
                               description="World template under world/ used when the config has an origin "
                                           "(e.g. template_obstacles.sdf for the wall arena)"),
+        DeclareLaunchArgument("terrain", default_value="false",
+                              description="Use the real relief and satellite image of the area instead of "
+                                          "flat grass. Needs network the first time. Options: [true, false]"),
         OpaqueFunction(function=launch_setup)
     ])

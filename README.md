@@ -70,6 +70,33 @@ El target de build está fijo en `px4_sitl_default` (`PX4_BUILD_TARGET` en el he
 - Los **mundos** de este paquete (`world/*.sdf`) no declaran `<plugin>`; `psdk_gz/worlds/hitl_default.sdf`
   sí (por eso el HITL no depende del `server.config`).
 
+## Terreno real (`terrain:=true`)
+
+```bash
+ros2 launch muav_gcs_gz scene.launch.py terrain:=true \
+  user_config:=$HOME/ros2_px4_ws/src/work/MUAV_GCS_gz/config/montana_viena.yaml
+```
+
+Reemplaza el pasto plano por el relieve y la foto satelital de la zona. `scripts/generate_terrain.py` cubre
+todos los objetos del YAML más un margen, y guarda el modelo en `~/.cache/muav_gcs_gz` (fuera de git). La
+primera vez necesita red; se regenera solo si cambia el `origin` o los objetos. Corre también a mano
+(`--help` para la resolución, el margen o la fuente de la imagen).
+
+**Alturas del YAML.** `origin[2]` es la altura del suelo en el origen sobre el nivel del mar (AMSL). El `z` de
+cada objeto es ENU: relativo a ese punto, negativo si el suelo está más abajo.
+
+**Curvatura terrestre.** El mundo de Gazebo es un plano que toca la Tierra en el `origin`, pero los drones
+mantienen altitud GPS, que sigue la curva. Por eso el terreno, el océano (`coast_waves`) y el `z` que exporta la
+GCS caen por debajo del plano: 0.8 m a 3 km, 7.8 m a 10 km. Si uno de los tres no lo hace, los objetos lejanos
+flotan o los drones pierden altura sobre el suelo.
+
+- El suelo se nivela bajo cada objeto (unos 30x30 m), porque la GCS y el script interpolan la elevación
+  distinto. Si la diferencia pasa de 2 m no lo nivela y avisa: suele ser un `origin` mal puesto.
+- Elevación: Terrarium (AWS), la misma que la vista 3D de la GCS; relieve real de ~30 m. Imagen: Google, 1.8 m/px.
+  Revisar sus términos antes de redistribuir un modelo generado.
+- Las mallas de colisión necesitan normales: sin ellas DART las descarta y ODE aborta el servidor.
+- `template_obstacles.sdf` tiene su propio suelo e ignora `terrain:=true`.
+
 ## Obstáculos: `x500_gimbal_collision` y `ObstacleInfo`
 
 `x500_gimbal_collision` = `x500_gimbal` (el gimbal ya viene incluido: links `cgo3_*`, `camera_link`) + 6 sensores
