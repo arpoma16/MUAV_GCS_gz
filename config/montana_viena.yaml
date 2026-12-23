@@ -1,0 +1,19 @@
+origin: [41.71356293729997, -8.831744210763134, 233]
+windTurbine_0: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2337.6, -3198.5, -234.2], rpy: [0, 0, 0]}}
+windTurbine_1: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2341.6, -2945.4, -234.1], rpy: [0, 0, 0]}}
+windTurbine_2: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2343.6, -2746.8, -234], rpy: [0, 0, 0]}}
+windTurbine_3: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2343, -2517.2, -233.9], rpy: [0, 0, 0]}}
+windTurbine_4: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2631.3, -3202.5, -234.3], rpy: [0, 0, 0]}}
+windTurbine_5: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2628.5, -2954.8, -234.2], rpy: [0, 0, 0]}}
+windTurbine_6: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2627.8, -2745.2, -234.1], rpy: [0, 0, 0]}}
+windTurbine_7: {type: object, model: wind_turbine80m_static, pose: {xyz: [-2629.7, -2518, -234], rpy: [0, 0, 0]}}
+offshoreWindTurbine_8: {type: object, model: offshore_wind_turbine, pose: {xyz: [-2249.3, -2597.6, -233.9], rpy: [0, 0, 0]}}
+powerTower_9: {type: object, model: power_tower, pose: {xyz: [-119.3, 31.8, -22.7], rpy: [0, 0, 0]}}
+buildingTall_10: {type: object, model: building_tall, pose: {xyz: [21.3, -102.5, 5.6], rpy: [0, 0, 0]}}
+base_11: {type: object, model: uav_base, pose: {xyz: [-1327.1, -2962.5, -232.8], rpy: [0, 0, 0]}}
+base_12: {type: object, model: uav_base, pose: {xyz: [-1331.6, -2926.3, -232.9], rpy: [0, 0, 0]}}
+base_13: {type: object, model: uav_base, pose: {xyz: [-1345, -2835, -233.3], rpy: [0, 0, 0]}}
+base_14: {type: object, model: uav_base, pose: {xyz: [-1339.1, -2879.7, -233.1], rpy: [0, 0, 0]}}
+base_15: {type: object, model: uav_base, pose: {xyz: [21.7, 35.3, -2.1], rpy: [0, 0, 0]}}
+px4_1: {type: drone, ns: uav_1, id: 0, pose: {xyz: [-1327.2, -2962.6, -232.5], rpy: [0, 0, -0.0285]}}
+px4_2: {type: drone, ns: uav_2, id: 1, pose: {xyz: [21.7, 35.3, -2.0], rpy: [0, 0, 0.0407]}}
