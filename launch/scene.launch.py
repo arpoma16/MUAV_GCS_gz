@@ -215,12 +215,12 @@ def calculate_magnetic_field_for_location(latitude, longitude, altitude=0):
 
         # Fallback if parsing failed
         print(f"[WARNING] Could not parse magnetic field from script output, using default")
-        return "2.64e-05 -4.11e-07 3.50e-05"  # Default to Sevilla
+        return "-4.11e-07 2.64e-05 -3.50e-05"  # Default to Sevilla (ENU)
 
     except Exception as e:
         print(f"[ERROR] Failed to calculate magnetic field: {e}")
         print(f"[INFO] Using default magnetic field (Sevilla)")
-        return "2.64e-05 -4.11e-07 3.50e-05"
+        return "-4.11e-07 2.64e-05 -3.50e-05"
 
 
 def build_world_file(template_path, latitude, longitude, elevation):

@@ -20,7 +20,8 @@ def calculate_magnetic_field(latitude_deg, longitude_deg, altitude_m=0):
         altitude_m: Altitude in meters above sea level
 
     Returns:
-        tuple: (Bx, By, Bz) in Tesla for Gazebo <magnetic_field> tag
+        tuple: (Bx, By, Bz) = (East, North, Up) in Tesla, the ENU world frame of
+        the Gazebo <magnetic_field> tag
     """
 
     # Convert to radians
@@ -32,21 +33,21 @@ def calculate_magnetic_field(latitude_deg, longitude_deg, altitude_m=0):
     B0 = 3.1e-5  # Tesla
 
     # Dipole approximation (simplified WMM)
-    # North component (X) - points north
-    Bx = B0 * math.cos(lat_rad)
+    # North component
+    north = B0 * math.cos(lat_rad)
 
-    # East component (Y) - points east (very small at most latitudes)
+    # East component (very small at most latitudes)
     # Magnetic declination varies by location
     # For Spain: declination is slightly negative (west)
     declination_deg = -1.0  # Approximate for Sevilla
-    By = B0 * math.sin(math.radians(declination_deg))
+    east = B0 * math.sin(math.radians(declination_deg))
 
-    # Down component (Z) - points down (negative in NED, positive in ENU which Gazebo uses)
+    # Vertical component: the field points down in the northern hemisphere
     # Inclination for Sevilla is approximately 53 degrees
     inclination_deg = 53.0
-    Bz = -B0 * math.sin(math.radians(inclination_deg))  # Negative because points down
+    up = -B0 * math.sin(math.radians(inclination_deg))
 
-    return Bx, By, Bz
+    return east, north, up
 
 
 def get_wmm_values(latitude_deg, longitude_deg):
@@ -113,10 +114,10 @@ def get_wmm_values(latitude_deg, longitude_deg):
 
     if min_dist < 1.0:  # Within 1 degree
         loc = locations[closest]
-        # Convert from nT to Tesla
-        Bx = loc['north'] * 1e-9
-        By = loc['east'] * 1e-9
-        Bz = loc['down'] * 1e-9
+        # Convert from nT to Tesla, and from the WMM NED components to ENU
+        Bx = loc['east'] * 1e-9
+        By = loc['north'] * 1e-9
+        Bz = -loc['down'] * 1e-9
 
         return Bx, By, Bz, closest
 
@@ -153,9 +154,9 @@ if __name__ == '__main__':
     if Bx_wmm is not None:
         print(f"\n✅ Using WMM2020 data for: {location_name.upper()}")
         print(f"\nMagnetic Field Components (ENU frame for Gazebo):")
-        print(f"  Bx (North): {Bx_wmm:.6e} Tesla = {Bx_wmm*1e9:.1f} nT")
-        print(f"  By (East):  {By_wmm:.6e} Tesla = {By_wmm*1e9:.1f} nT")
-        print(f"  Bz (Down):  {Bz_wmm:.6e} Tesla = {Bz_wmm*1e9:.1f} nT")
+        print(f"  Bx (East):  {Bx_wmm:.6e} Tesla = {Bx_wmm*1e9:.1f} nT")
+        print(f"  By (North): {By_wmm:.6e} Tesla = {By_wmm*1e9:.1f} nT")
+        print(f"  Bz (Up):    {Bz_wmm:.6e} Tesla = {Bz_wmm*1e9:.1f} nT")
         print(f"\n📋 For your SDF file, use:")
         print(f"  <magnetic_field>{format_for_sdf(Bx_wmm, By_wmm, Bz_wmm)}</magnetic_field>")
 
@@ -164,9 +165,9 @@ if __name__ == '__main__':
         print("\n⚠️  Using simplified dipole approximation")
         Bx, By, Bz = calculate_magnetic_field(lat, lon, alt)
         print(f"\nMagnetic Field Components (ENU frame):")
-        print(f"  Bx (North): {Bx:.6e} Tesla")
-        print(f"  By (East):  {By:.6e} Tesla")
-        print(f"  Bz (Down):  {Bz:.6e} Tesla")
+        print(f"  Bx (East):  {Bx:.6e} Tesla")
+        print(f"  By (North): {By:.6e} Tesla")
+        print(f"  Bz (Up):    {Bz:.6e} Tesla")
         print(f"\n📋 For your SDF file, use:")
         print(f"  <magnetic_field>{format_for_sdf(Bx, By, Bz)}</magnetic_field>")
 
