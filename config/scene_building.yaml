@@ -1,4 +1,4 @@
-origin: [37.41024770516164, -6.036976391450395, 100]
+origin: [37.41024770516164, -6.036976391450395, 0]
 building_tall_0: {type: object, model: building_tall, pose: {xyz: [-35.1, 34, 0], rpy: [0, 0, 3.141592653589793]}}
 building_tall_1: {type: object, model: building_tall, pose: {xyz: [-34.7, -50.1, 0], rpy: [0, 0, 0]}}
 building_short_2: {type: object, model: building_short, pose: {xyz: [-85.4, -9.6, 0], rpy: [0, 0, 1.5707963267948966]}}

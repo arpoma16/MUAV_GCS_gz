@@ -68,10 +68,11 @@
       <uri>model://ground_grass</uri>
     </include>
 
+    <!-- Sea level: -origin altitude, 0.1 m below to avoid z-fighting with the ground -->
     <include>
       <name>ocean</name>
       <uri>model://coast_waves</uri>
-      <pose>0 100 -0.1 0 0 0</pose>
+      <pose>0 0 $(ocean_z) 0 0 0</pose>
     </include>
 
 

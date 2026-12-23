@@ -235,6 +235,7 @@ def build_world_file(template_path, latitude, longitude, elevation):
     sdf_content = sdf_content.replace('$(latitude)', str(latitude))
     sdf_content = sdf_content.replace('$(longitude)', str(longitude))
     sdf_content = sdf_content.replace('$(elevation)', str(elevation))
+    sdf_content = sdf_content.replace('$(ocean_z)', f'{-float(elevation) - 0.1:.2f}')
 
     # Calculate magnetic field for this location using the script
     magnetic_field_str = calculate_magnetic_field_for_location(latitude, longitude, elevation)

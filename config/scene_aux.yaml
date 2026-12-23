@@ -1,4 +1,4 @@
-origin: [41.68722402644309, -8.847769488637084, 100]
+origin: [41.68722402644309, -8.847769488637084, 0]
 windTurbine_0: {type: object, model: wind_turbine80m_static, pose: {xyz: [181.8, 43.3, 0], rpy: [0, 0, 0]}}
 windTurbine_1: {type: object, model: wind_turbine80m_static, pose: {xyz: [-867.7, -350.1, 0], rpy: [0, 0, 0]}}
 windTurbine_2: {type: object, model: wind_turbine80m_static, pose: {xyz: [-868.7, -283.1, 0], rpy: [0, 0, 0]}}
